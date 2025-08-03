@@ -4,17 +4,17 @@ import Image from "next/image";
 import { useState } from "react";
 
 export default function Home() {
-  const [email, setEmail] = useState("");
+  // const [email, setEmail] = useState("");
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    await fetch("/api/email", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
-    });
-    setEmail(""); // Optionally clear input
-  }
+  // async function handleSubmit(e: React.FormEvent) {
+  //   e.preventDefault();
+  //   await fetch("/api/email", {
+  //     method: "POST",
+  //     headers: { "Content-Type": "application/json" },
+  //     body: JSON.stringify({ email }),
+  //   });
+  //   setEmail(""); // Optionally clear input
+  // }
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen">
@@ -27,13 +27,11 @@ export default function Home() {
       />
       <h1>Kolala</h1>
       <p>Memudahkan kolaborasi iklan antara bisnis dan konten kreator</p>
-      <form className="flex flex-col items-center gap-2 mt-4" onSubmit={handleSubmit}>
+      <form className="flex flex-col items-center gap-2 mt-4">
         <input
           type="email"
           placeholder="emailkamu@gmail.com"
           className="border rounded px-3 py-2 w-64"
-          value={email}
-          onChange={e => setEmail(e.target.value)}
         />
         <button
           type="submit"
